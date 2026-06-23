@@ -1,0 +1,62 @@
+sudo apt update
+sudo apt install -y ansible
+ansible --version
+
+ansible localhost -m ping
+
+Configure SSH Access to Node Machine
+*********************
+On the master machine, run:
+ssh-keygen // ssh-keygen, copy the public key with that key prepare the following line
+and run that line in node machine
+
+echo "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPKsjwbonxbacDmVOnm9dPaFgxtAmR8AXnQxjHtNPAqZ ubuntu@ip-172-31-42-231" >> ~/.ssh/authorized_keys
+
+
+ls -la
+cd .ssh
+ls
+cat [public key]
+cd ..
+
+following things do it on master machine
+=================
+Create an Ansible Inventory File
+*****************
+1.nano ~/inventory.ini
+
+now here add the public ip of node machine and save it like cntrl-o+enter+cntrl-x
+[node_machines]
+3.89.225.137 ansible_ssh_user=ubuntu
+
+to save give cntrl-o+enter+cntrl-x
+
+2.nano ~/install_package.yml
+---
+- name: Install a package on the node machine
+  hosts: node_machines
+  become: yes
+
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+
+to save give cntrl-o+enter+cntrl-x
+
+ansible-playbook -i ~/inventory.ini ~/install_package.yml
+
+ssh ubuntu@node-ip
+
+sudo systemctl status
+
+
+in aws go to node machine there in security groups allow http 80 port from anywhere ipv4 , after that in browser page type http://node-ip, it will display nginx welcome page

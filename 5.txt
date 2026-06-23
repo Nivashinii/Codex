@@ -1,0 +1,15 @@
+sudo apt update
+
+sudo apt install -y default-jre default-jdk
+
+java -version
+
+Type pkg.jenkins.io in some browser - choose debian-stable - copy paste all the commands 
+
+sudo systemctl start jenkins
+
+sudo systemctl enable jenkins
+
+sudo systemctl status jenkins
+
+sudo cat..
